@@ -121,7 +121,7 @@ body.locked header,body.locked main,body.locked nav{visibility:hidden}
 .auth-submit{width:100%;border:0;border-radius:999px;background:#111;color:#fff;padding:15px;font-weight:900;font-size:15px}
 .auth-submit:active{transform:scale(.99)}
 
-.social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.social{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
 .social button{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #e7e5e4;background:#fff;border-radius:999px;padding:13px 10px;font-weight:800;color:#111}
 .social button:hover{border-color:#d6d3d1;background:#fbfbfa}
 .social svg{width:19px;height:19px;flex:0 0 auto}
@@ -258,13 +258,9 @@ nav button.on{color:var(--gold)}
       </div>
 
       <div class="social">
-        <button type="button" onclick="socialLogin('Google')" aria-label="Continue with Google">
+        <button type="button" onclick="googleLogin()" aria-label="Continue with Google">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-          Google
-        </button>
-        <button type="button" onclick="socialLogin('Facebook')" aria-label="Continue with Facebook">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
-          Facebook
+          Continue with Google
         </button>
       </div>
       <div class="social-note" id="socialNote" role="status"></div>
@@ -295,7 +291,7 @@ nav button.on{color:var(--gold)}
         </div>
         <button class="auth-submit" id="authSubmit" type="submit">Login to MotionHub</button>
       </form>
-      <p class="auth-note">Local account only — saved on this device/browser. It will not sync to another phone.</p>
+      <p class="auth-note">Secure account powered by Firebase — login with Google or email on any device.</p>
     </div>
     <div class="gate-specs" aria-hidden="true"><span>60 FPS • SMOOTH</span><span class="dark">4 SITES • 1 HUB</span></div>
   </div>
@@ -364,6 +360,8 @@ nav button.on{color:var(--gold)}
   <footer>MotionHub — 4 UI motion sites, inside one hub.</footer>
 </main>
 <nav id="bnav" aria-label="Sites"></nav>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 const SITES=[
 {id:'60fps',name:'60fps',short:'60fps',url:'https://60fps.design',img:'https://framerusercontent.com/images/ICYS2f0rsJ9iOphXyUh94ULRS8Y.gif',desc:'A collection of the best real-world app motions — micro-interactions and transitions from real products, shown as short clips you can study frame by frame.',best:['Micro-interactions','App transitions','Button & toggle motion','Onboarding flows'],ex:['Tab bar switch animations','Pull-to-refresh moments','Like / heart burst effects','Page transition easing']},
@@ -413,19 +411,17 @@ function copyLink(){
   }
 }
 
-/* Local account gate */
-const USERS_KEY='motionhub_users_v1',SESSION_KEY='motionhub_session_v1';
+/* Firebase Auth gate — Google + email/password */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBdJCoE2L55Hx9r9Rr9h5iAQUsC5z_QGhY",
+  authDomain:"motionhub-3f844.firebaseapp.com",
+  projectId:"motionhub-3f844",
+  storageBucket:"motionhub-3f844.firebasestorage.app"
+};
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth=firebase.auth();
 let authMode='login',currentUser=null,hubStarted=false;
-function loadUsers(){try{return JSON.parse(localStorage.getItem(USERS_KEY))||[]}catch(e){return[]}}
-function saveUsers(u){localStorage.setItem(USERS_KEY,JSON.stringify(u))}
 function initials(name){return (name||'M').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'M'}
-async function hashPass(text){
-  if(window.crypto&&crypto.subtle){
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('motionhub:'+text));
-    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
-  }
-  let h=0;for(let i=0;i<text.length;i++){h=((h<<5)-h+text.charCodeAt(i))|0}return 'fallback-'+h;
-}
 function setAuthMode(mode){
   authMode=mode;
   document.getElementById('tabLogin').classList.toggle('on',mode==='login');
@@ -442,29 +438,40 @@ function showAuthError(msg){
   const e=document.getElementById('authError');
   e.textContent=msg;e.classList.toggle('show',!!msg);
 }
+function friendlyAuthError(err){
+  const c=(err&&err.code)||'';
+  if(c.includes('email-already-in-use'))return 'This email is already registered. Please login.';
+  if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'Wrong email or password. Please try again.';
+  if(c.includes('weak-password'))return 'Password must be at least 6 characters.';
+  if(c.includes('invalid-email'))return 'Please enter a valid email address.';
+  if(c.includes('popup-closed'))return 'Google sign-in was closed. Please try again.';
+  if(c.includes('unauthorized-domain'))return 'This domain is not authorized in Firebase yet. Add 10thwave-lab.github.io in Firebase Authentication settings.';
+  if(c.includes('operation-not-allowed'))return 'This sign-in method is not enabled in Firebase yet.';
+  return (err&&err.message)||'Sign-in failed. Please try again.';
+}
 function togglePass(id,btn){
   const input=document.getElementById(id);
   input.type=input.type==='password'?'text':'password';
   btn.textContent=input.type==='password'?'Show':'Hide';
 }
-function enterHub(user){
-  currentUser=user;
-  localStorage.setItem(SESSION_KEY,user.email);
+function userView(u){
+  return {name:u.displayName||(u.email?u.email.split('@')[0]:'MotionHub User'),email:u.email||'',createdAt:u.metadata&&u.metadata.creationTime?Date.parse(u.metadata.creationTime):null,photoURL:u.photoURL||''};
+}
+function enterHub(fbUser){
+  const user=userView(fbUser);currentUser=user;
   document.body.classList.remove('locked');
   document.getElementById('gate').hidden=true;
   document.getElementById('avatar').textContent=initials(user.name);
   document.getElementById('profileName').textContent=user.name;
   if(!hubStarted){hubStarted=true;pick('60fps')}
 }
-function logout(){
-  localStorage.removeItem(SESSION_KEY);
-  currentUser=null;
-  closeProfile();
+async function logout(){
+  try{await auth.signOut()}catch(e){}
+  currentUser=null;closeProfile();
   document.body.classList.add('locked');
   document.getElementById('gate').hidden=false;
   document.getElementById('frame').removeAttribute('src');
-  hubStarted=false;
-  setAuthMode('login');
+  hubStarted=false;setAuthMode('login');
   document.getElementById('authPassword').value='';
   window.scrollTo(0,0);
 }
@@ -475,66 +482,57 @@ function openProfile(){
   document.getElementById('modalEmail').textContent=currentUser.email;
   document.getElementById('editName').value=currentUser.name;
   const since=currentUser.createdAt?new Date(currentUser.createdAt).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
-  document.getElementById('modalMeta').textContent=(since?'Member since '+since+' • ':'')+'Local account on this device';
+  document.getElementById('modalMeta').textContent=(since?'Member since '+since+' • ':'')+'Firebase account';
   document.getElementById('profileModal').hidden=false;
 }
 function closeProfile(){document.getElementById('profileModal').hidden=true}
-function saveProfile(){
-  if(!currentUser)return;
+async function saveProfile(){
+  if(!auth.currentUser)return;
   const name=document.getElementById('editName').value.trim();
   if(!name)return;
-  const users=loadUsers();
-  const u=users.find(x=>x.email===currentUser.email);
-  if(u){u.name=name;saveUsers(users);currentUser=u}
-  document.getElementById('avatar').textContent=initials(name);
-  document.getElementById('profileName').textContent=name;
-  closeProfile();
+  try{
+    await auth.currentUser.updateProfile({displayName:name});
+    currentUser=userView(auth.currentUser);
+    document.getElementById('avatar').textContent=initials(name);
+    document.getElementById('profileName').textContent=name;
+    closeProfile();
+  }catch(err){alert(friendlyAuthError(err))}
 }
 document.getElementById('profileModal').addEventListener('click',e=>{if(e.target.id==='profileModal')closeProfile()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
-
-/* Social login UI — real OAuth needs Firebase config.
-   To enable: create a Firebase project, enable Google + Facebook
-   sign-in providers, add 10thwave-lab.github.io as authorized domain,
-   then paste the web config below. Until then buttons explain setup
-   instead of faking a login. */
-const FIREBASE_CONFIG=null;
-function socialLogin(provider){
-  const note=document.getElementById('socialNote');
-  if(!FIREBASE_CONFIG){
-    note.textContent=provider+' login is ready in the UI, but real '+provider+' sign-in needs Firebase setup first (project config + authorized domain). For now, register/login with email below — it works on this device.';
-    note.classList.add('show');
-    return;
-  }
+async function googleLogin(){
+  showAuthError('');
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({prompt:'select_account'});
+    await auth.signInWithPopup(provider);
+  }catch(err){showAuthError(friendlyAuthError(err))}
 }
 document.getElementById('authForm').addEventListener('submit',async e=>{
-  e.preventDefault();
+  e.preventDefault();showAuthError('');
   const name=document.getElementById('authName').value.trim();
   const email=document.getElementById('authEmail').value.trim().toLowerCase();
   const pass=document.getElementById('authPassword').value;
   const confirm=document.getElementById('authConfirm').value;
-  const users=loadUsers();
-  if(authMode==='register'){
-    if(!name)return showAuthError('Please enter your name.');
-    if(pass.length<6)return showAuthError('Password must be at least 6 characters.');
-    if(pass!==confirm)return showAuthError('Passwords do not match.');
-    if(users.some(u=>u.email===email))return showAuthError('This email is already registered on this device. Please login.');
-    const user={name,email,passHash:await hashPass(pass),createdAt:Date.now()};
-    users.push(user);saveUsers(users);
-    enterHub(user);
-  }else{
-    const user=users.find(u=>u.email===email);
-    if(!user)return showAuthError('No account found for this email on this device. Please register first.');
-    if(user.passHash!==await hashPass(pass))return showAuthError('Wrong password. Please try again.');
-    enterHub(user);
-  }
+  const btn=document.getElementById('authSubmit');btn.disabled=true;
+  try{
+    if(authMode==='register'){
+      if(!name)throw new Error('Please enter your name.');
+      if(pass.length<6)throw new Error('Password must be at least 6 characters.');
+      if(pass!==confirm)throw new Error('Passwords do not match.');
+      const cred=await auth.createUserWithEmailAndPassword(email,pass);
+      await cred.user.updateProfile({displayName:name});
+      enterHub(cred.user);
+    }else{
+      await auth.signInWithEmailAndPassword(email,pass);
+    }
+  }catch(err){showAuthError(friendlyAuthError(err))}
+  finally{btn.disabled=false}
 });
-(function restoreSession(){
-  const email=localStorage.getItem(SESSION_KEY);
-  const user=email?loadUsers().find(u=>u.email===email):null;
-  if(user)enterHub(user);else setAuthMode('login');
-})();
-
+auth.onAuthStateChanged(user=>{
+  if(user)enterHub(user);
+  else{document.body.classList.add('locked');document.getElementById('gate').hidden=false;setAuthMode('login')}
+});
 </script>
 </body>
 </html>
