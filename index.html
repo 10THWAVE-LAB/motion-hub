@@ -89,14 +89,149 @@ nav button.on{color:#111}
   .framewrap{height:64vh;min-height:430px}
   .detail{grid-template-columns:1fr}
 }
+
+/* Login / Register gate — Option P */
+body.locked{overflow:hidden}
+body.locked header,body.locked main,body.locked nav{visibility:hidden}
+.gate{position:fixed;inset:0;z-index:60;background:#fbfbfa;overflow-y:auto;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+.gate[hidden]{display:none}
+.gate-card{width:min(430px,100%);text-align:center}
+.gate-logo{font-weight:800;font-size:30px;letter-spacing:-.5px}
+.gate-logo span{color:#a8a29e}
+.gate-orb{width:74px;height:74px;border-radius:50%;margin:22px auto 18px;background:linear-gradient(145deg,#fff,#d6d3d1 58%,#a8a29e);box-shadow:0 24px 42px rgba(0,0,0,.16)}
+.gate h1{margin:0;font-size:34px;letter-spacing:-1.2px;line-height:1.08;font-weight:650}
+.gate h1 i{font-style:normal;color:#a8a29e}
+.gate-sub{color:#78716c;line-height:1.6;margin:12px auto 22px;max-width:360px;font-size:15px}
+.auth-card{background:#fff;border:1px solid #e7e5e4;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.08);padding:22px;text-align:left}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f5f5f4;border-radius:999px;padding:5px;margin-bottom:20px}
+.auth-tabs button{border:0;background:transparent;border-radius:999px;padding:11px;font-weight:800;color:#78716c}
+.auth-tabs button.on{background:#111;color:#fff}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px;color:#44403c}
+.field input{width:100%;border:1px solid #e7e5e4;border-radius:15px;padding:14px 15px;font:inherit;background:#fbfbfa;color:#111;outline:none}
+.field input:focus{border-color:#111;background:#fff}
+.passwrap{position:relative}
+.passwrap input{padding-right:72px}
+.showpass{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#f5f5f4;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:800;color:#57534e}
+.auth-error{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;margin-bottom:14px}
+.auth-error.show{display:block}
+.auth-submit{width:100%;border:0;border-radius:999px;background:#111;color:#fff;padding:15px;font-weight:900;font-size:15px}
+.auth-submit:active{transform:scale(.99)}
+.auth-note{color:#a8a29e;font-size:12.5px;line-height:1.55;text-align:center;margin:16px 4px 0}
+.gate-specs{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.gate-specs span{font-size:11px;font-weight:900;letter-spacing:1.6px;padding:11px 14px;border-radius:999px;border:1px solid #e7e5e4;background:#fff;color:#57534e}
+.gate-specs span.dark{background:#111;color:#fff;border-color:#111}
+
+/* Profile in header */
+.profile{display:none;align-items:center;gap:10px}
+body:not(.locked) .profile{display:flex}
+.profile-btn{display:flex;align-items:center;gap:10px;border:1px solid #e7e5e4;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font-weight:800;color:#111;max-width:230px}
+.avatar{width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;font-size:13px;font-weight:900}
+.profile-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout-btn{border:0;background:#111;color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.logout-btn svg{width:16px;height:16px}
+
+/* Profile modal */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(17,17,17,.42);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}
+.modal[hidden]{display:none}
+.modal-card{width:min(420px,100%);background:#fff;border-radius:26px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.2)}
+.modal-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.modal-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#111;color:#fff;font-size:20px;font-weight:900;flex:0 0 auto}
+.modal-top h2{margin:0;font-size:22px;letter-spacing:-.5px}
+.modal-top p{margin:3px 0 0;color:#78716c;font-size:14px;word-break:break-all}
+.modal .field{margin-bottom:12px}
+.modal-meta{color:#a8a29e;font-size:13px;margin:4px 0 18px}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-light{border:1px solid #e7e5e4;background:#fff;border-radius:999px;padding:13px;font-weight:800}
+.btn-dark{border:0;background:#111;color:#fff;border-radius:999px;padding:13px;font-weight:900}
+.btn-danger{width:100%;margin-top:10px;border:0;background:#fef2f2;color:#991b1b;border-radius:999px;padding:13px;font-weight:900}
+@media(max-width:760px){
+  .gate h1{font-size:30px}
+  .auth-card{padding:18px;border-radius:22px}
+  .profile-name{display:none}
+  .profile-btn{padding-right:6px}
+  .logout-btn{padding:10px 13px}
+}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
-<body>
+<body class="locked">
 <header>
   <div class="logo">Motion<span>Hub</span></div>
-  <div class="badge">All inside — no need to leave</div>
+  <div class="profile">
+    <button type="button" class="profile-btn" onclick="openProfile()" aria-label="Open profile">
+      <span class="avatar" id="avatar">M</span><span class="profile-name" id="profileName">Profile</span>
+    </button>
+    <button type="button" class="logout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+      Logout
+    </button>
+  </div>
 </header>
+
+<section class="gate" id="gate" aria-label="Login or register">
+  <div class="gate-card">
+    <div class="gate-logo">Motion<span>Hub</span></div>
+    <div class="gate-orb" aria-hidden="true"></div>
+    <h1>Welcome back,<br><i>inside one site.</i></h1>
+    <p class="gate-sub">Login to open 60fps, MotionSites, Design Spells, and Prompt Motion inside MotionHub.</p>
+    <div class="auth-card">
+      <div class="auth-tabs" role="tablist" aria-label="Account">
+        <button type="button" id="tabLogin" class="on" onclick="setAuthMode('login')">Login</button>
+        <button type="button" id="tabRegister" onclick="setAuthMode('register')">Register</button>
+      </div>
+      <form id="authForm" autocomplete="on">
+        <div class="auth-error" id="authError" role="alert"></div>
+        <div class="field" id="nameField" hidden>
+          <label for="authName">Full name</label>
+          <input id="authName" name="name" type="text" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="authEmail">Email</label>
+          <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label>
+          <div class="passwrap">
+            <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Minimum 6 characters" required minlength="6">
+            <button type="button" class="showpass" onclick="togglePass('authPassword',this)">Show</button>
+          </div>
+        </div>
+        <div class="field" id="confirmField" hidden>
+          <label for="authConfirm">Confirm password</label>
+          <div class="passwrap">
+            <input id="authConfirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat password">
+            <button type="button" class="showpass" onclick="togglePass('authConfirm',this)">Show</button>
+          </div>
+        </div>
+        <button class="auth-submit" id="authSubmit" type="submit">Login to MotionHub</button>
+      </form>
+      <p class="auth-note">Local account only — saved on this device/browser. It will not sync to another phone.</p>
+    </div>
+    <div class="gate-specs" aria-hidden="true"><span>60 FPS • SMOOTH</span><span class="dark">4 SITES • 1 HUB</span></div>
+  </div>
+</section>
+
+<div class="modal" id="profileModal" hidden role="dialog" aria-modal="true" aria-label="Profile">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-avatar" id="modalAvatar">M</div>
+      <div><h2 id="modalName">Profile</h2><p id="modalEmail"></p></div>
+    </div>
+    <div class="field">
+      <label for="editName">Display name</label>
+      <input id="editName" type="text" autocomplete="name">
+    </div>
+    <p class="modal-meta" id="modalMeta"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn-light" onclick="closeProfile()">Close</button>
+      <button type="button" class="btn-dark" onclick="saveProfile()">Save name</button>
+    </div>
+    <button type="button" class="btn-danger" onclick="logout()">Logout</button>
+  </div>
+</div>
+
 <main>
   <section class="hero">
     <h1>UI motion inspiration,<br><i>inside one site.</i></h1>
@@ -189,7 +324,114 @@ function copyLink(){
     }).catch(()=>{});
   }
 }
-pick('60fps');
+
+/* Local account gate */
+const USERS_KEY='motionhub_users_v1',SESSION_KEY='motionhub_session_v1';
+let authMode='login',currentUser=null,hubStarted=false;
+function loadUsers(){try{return JSON.parse(localStorage.getItem(USERS_KEY))||[]}catch(e){return[]}}
+function saveUsers(u){localStorage.setItem(USERS_KEY,JSON.stringify(u))}
+function initials(name){return (name||'M').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'M'}
+async function hashPass(text){
+  if(window.crypto&&crypto.subtle){
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('motionhub:'+text));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  let h=0;for(let i=0;i<text.length;i++){h=((h<<5)-h+text.charCodeAt(i))|0}return 'fallback-'+h;
+}
+function setAuthMode(mode){
+  authMode=mode;
+  document.getElementById('tabLogin').classList.toggle('on',mode==='login');
+  document.getElementById('tabRegister').classList.toggle('on',mode==='register');
+  document.getElementById('nameField').hidden=mode!=='register';
+  document.getElementById('confirmField').hidden=mode!=='register';
+  document.getElementById('authName').required=mode==='register';
+  document.getElementById('authConfirm').required=mode==='register';
+  document.getElementById('authPassword').autocomplete=mode==='register'?'new-password':'current-password';
+  document.getElementById('authSubmit').textContent=mode==='register'?'Create account':'Login to MotionHub';
+  showAuthError('');
+}
+function showAuthError(msg){
+  const e=document.getElementById('authError');
+  e.textContent=msg;e.classList.toggle('show',!!msg);
+}
+function togglePass(id,btn){
+  const input=document.getElementById(id);
+  input.type=input.type==='password'?'text':'password';
+  btn.textContent=input.type==='password'?'Show':'Hide';
+}
+function enterHub(user){
+  currentUser=user;
+  localStorage.setItem(SESSION_KEY,user.email);
+  document.body.classList.remove('locked');
+  document.getElementById('gate').hidden=true;
+  document.getElementById('avatar').textContent=initials(user.name);
+  document.getElementById('profileName').textContent=user.name;
+  if(!hubStarted){hubStarted=true;pick('60fps')}
+}
+function logout(){
+  localStorage.removeItem(SESSION_KEY);
+  currentUser=null;
+  closeProfile();
+  document.body.classList.add('locked');
+  document.getElementById('gate').hidden=false;
+  document.getElementById('frame').removeAttribute('src');
+  hubStarted=false;
+  setAuthMode('login');
+  document.getElementById('authPassword').value='';
+  window.scrollTo(0,0);
+}
+function openProfile(){
+  if(!currentUser)return;
+  document.getElementById('modalAvatar').textContent=initials(currentUser.name);
+  document.getElementById('modalName').textContent=currentUser.name;
+  document.getElementById('modalEmail').textContent=currentUser.email;
+  document.getElementById('editName').value=currentUser.name;
+  const since=currentUser.createdAt?new Date(currentUser.createdAt).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
+  document.getElementById('modalMeta').textContent=(since?'Member since '+since+' • ':'')+'Local account on this device';
+  document.getElementById('profileModal').hidden=false;
+}
+function closeProfile(){document.getElementById('profileModal').hidden=true}
+function saveProfile(){
+  if(!currentUser)return;
+  const name=document.getElementById('editName').value.trim();
+  if(!name)return;
+  const users=loadUsers();
+  const u=users.find(x=>x.email===currentUser.email);
+  if(u){u.name=name;saveUsers(users);currentUser=u}
+  document.getElementById('avatar').textContent=initials(name);
+  document.getElementById('profileName').textContent=name;
+  closeProfile();
+}
+document.getElementById('profileModal').addEventListener('click',e=>{if(e.target.id==='profileModal')closeProfile()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
+document.getElementById('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('authName').value.trim();
+  const email=document.getElementById('authEmail').value.trim().toLowerCase();
+  const pass=document.getElementById('authPassword').value;
+  const confirm=document.getElementById('authConfirm').value;
+  const users=loadUsers();
+  if(authMode==='register'){
+    if(!name)return showAuthError('Please enter your name.');
+    if(pass.length<6)return showAuthError('Password must be at least 6 characters.');
+    if(pass!==confirm)return showAuthError('Passwords do not match.');
+    if(users.some(u=>u.email===email))return showAuthError('This email is already registered on this device. Please login.');
+    const user={name,email,passHash:await hashPass(pass),createdAt:Date.now()};
+    users.push(user);saveUsers(users);
+    enterHub(user);
+  }else{
+    const user=users.find(u=>u.email===email);
+    if(!user)return showAuthError('No account found for this email on this device. Please register first.');
+    if(user.passHash!==await hashPass(pass))return showAuthError('Wrong password. Please try again.');
+    enterHub(user);
+  }
+});
+(function restoreSession(){
+  const email=localStorage.getItem(SESSION_KEY);
+  const user=email?loadUsers().find(u=>u.email===email):null;
+  if(user)enterHub(user);else setAuthMode('login');
+})();
+
 </script>
 </body>
 </html>
