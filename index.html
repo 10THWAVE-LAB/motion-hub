@@ -16,19 +16,6 @@ iframe{width:100%;height:100%;border:0;background:#fff}
 .detail{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:22px}
 .panel{background:#12121a;border:1px solid #262633;border-radius:20px;padding:18px}.panel h3{margin:0 0 8px}.panel p,.panel li{color:#bbb;line-height:1.55}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #3b2d5c;background:#1e1830;color:#ddd6fe;padding:8px 11px;border-radius:999px;font-size:13px}
-.search{width:100%;padding:15px 17px;border-radius:16px;border:1px solid #333;background:#12121a;color:#fff;font-size:16px;margin:6px 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:#12121a;border:1px solid #262633;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;padding:0;width:100%}
-.card:hover{border-color:#8b5cf6}.preview{height:180px;position:relative;overflow:hidden}
-.p1{background:linear-gradient(135deg,#111,#312e81)}.p2{background:linear-gradient(135deg,#0f172a,#7c2d12)}.p3{background:linear-gradient(135deg,#1c1917,#713f12)}.p4{background:linear-gradient(135deg,#111827,#831843)}
-.phone{position:absolute;left:50%;top:24px;width:88px;height:142px;transform:translateX(-50%);border:3px solid #fff;border-radius:20px;background:#0008;animation:float 2.4s ease-in-out infinite}
-.phone:before{content:"";position:absolute;inset:26px 11px;background:linear-gradient(#8b5cf6,#ec4899);border-radius:12px;animation:pulse 1.8s infinite}
-.orb{position:absolute;width:86px;height:86px;border-radius:50%;background:#f97316;filter:blur(2px);animation:orbit 4s linear infinite}
-.spark{position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,#facc15 0 4px,transparent 5px),radial-gradient(circle at 70% 30%,#fff 0 3px,transparent 4px),radial-gradient(circle at 60% 75%,#facc15 0 5px,transparent 6px);animation:pulse 1.6s infinite}
-.bars{position:absolute;left:35px;right:35px;bottom:32px;display:flex;gap:8px;align-items:end;height:105px}.bars i{flex:1;background:linear-gradient(#ec4899,#8b5cf6);border-radius:8px;animation:bar 1.4s ease-in-out infinite alternate}
-.bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.6s}
-@keyframes float{50%{transform:translateX(-50%) translateY(-12px) rotate(-2deg)}}@keyframes pulse{50%{opacity:.45}}@keyframes orbit{from{left:10%;top:20%}50%{left:65%;top:55%}to{left:10%;top:20%}}@keyframes bar{from{height:25%}to{height:100%}}
-.body{padding:17px}.tag{color:#a78bfa;font-size:12px;font-weight:800;letter-spacing:.08em}.body h3{margin:6px 0}.body p{color:#aaa;line-height:1.5;margin:0}.open{color:#c4b5fd;font-weight:800;margin-top:12px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(10,10,16,.95);backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #262633}
 nav button{background:none;border:0;color:#aaa;font-size:12px;font-weight:700;cursor:pointer}nav button.on{color:#c4b5fd}
 @media(min-width:900px){nav{display:none}main{padding-bottom:40px}}
@@ -52,19 +39,17 @@ nav button{background:none;border:0;color:#aaa;font-size:12px;font-weight:700;cu
  <div class="panel"><img id="dimg" alt="Site preview" style="width:100%;border-radius:14px;margin-bottom:14px;display:none" onerror="this.style.display='none'"><h3 id="dname"></h3><p id="ddesc"></p><h3>Best for</h3><div class="chips" id="dbest"></div></div>
  <div class="panel"><h3>Examples to look for</h3><ul id="dex"></ul></div>
 </section>
-<input class="search" id="q" placeholder="Search sites, examples, categories…">
-<div class="grid" id="grid"></div>
 </main>
 <nav id="bnav"></nav>
 <script>
 const SITES=[
-{id:'60fps',name:'60fps',url:'https://60fps.design',tag:'REAL APP MOTION',cls:'p1',img:'https://framerusercontent.com/images/ICYS2f0rsJ9iOphXyUh94ULRS8Y.gif',art:'<div class="phone"></div>',desc:'A collection of the best real-world app motions — micro-interactions and transitions from real products, shown as short clips you can study frame by frame.',best:['Micro-interactions','App transitions','Button & toggle motion','Onboarding flows'],ex:['Tab bar switch animations','Pull-to-refresh moments','Like / heart burst effects','Page transition easing']},
-{id:'motionsites',name:'MotionSites',url:'https://motionsites.ai',tag:'ANIMATED WEBSITES',cls:'p2',img:'https://motionsites.ai/images/social.jpg',art:'<div class="orb"></div>',desc:'Mind-blowing animated websites collected in one gallery — hero sections, scroll effects, and full-page motion to inspire your next landing page.',best:['Landing pages','Hero animations','Scroll effects','Portfolio sites'],ex:['Animated hero headlines','Parallax scroll sections','Cursor-follow effects','Marquee & ticker motion']},
-{id:'designspells',name:'Design Spells',url:'https://designspells.com',tag:'DESIGN DETAILS',cls:'p3',art:'<div class="spark"></div>',desc:'Design details that matter — the small delightful touches, hover states, and tiny interactions that make interfaces feel magical.',best:['Hover states','Delight details','Empty states','Micro-copy moments'],ex:['Magnetic buttons','Playful loading states','Animated icons','Easter-egg interactions']},
-{id:'promptmotion',name:'Prompt Motion',url:'https://prompt-motion.com',tag:'PRODUCT VIDEOS + PROMPTS',cls:'p4',img:'https://prompt-motion.com/opengraph-image.png?opengraph-image.0u2a7-97cmv1d.png',art:'<div class="bars"><i></i><i></i><i></i><i></i></div>',desc:'Product videos with the prompts behind them — see how AI product motion clips are made and reuse the prompt patterns for your own products.',best:['Product videos','AI video prompts','Ads & promos','E-commerce motion'],ex:['Rotating product shots','Exploded-view animations','Before / after reveals','Looping promo clips']}
+{id:'60fps',name:'60fps',url:'https://60fps.design',tag:'REAL APP MOTION',img:'https://framerusercontent.com/images/ICYS2f0rsJ9iOphXyUh94ULRS8Y.gif',desc:'A collection of the best real-world app motions — micro-interactions and transitions from real products, shown as short clips you can study frame by frame.',best:['Micro-interactions','App transitions','Button & toggle motion','Onboarding flows'],ex:['Tab bar switch animations','Pull-to-refresh moments','Like / heart burst effects','Page transition easing']},
+{id:'motionsites',name:'MotionSites',url:'https://motionsites.ai',tag:'ANIMATED WEBSITES',img:'https://motionsites.ai/images/social.jpg',desc:'Mind-blowing animated websites collected in one gallery — hero sections, scroll effects, and full-page motion to inspire your next landing page.',best:['Landing pages','Hero animations','Scroll effects','Portfolio sites'],ex:['Animated hero headlines','Parallax scroll sections','Cursor-follow effects','Marquee & ticker motion']},
+{id:'designspells',name:'Design Spells',url:'https://designspells.com',tag:'DESIGN DETAILS',desc:'Design details that matter — the small delightful touches, hover states, and tiny interactions that make interfaces feel magical.',best:['Hover states','Delight details','Empty states','Micro-copy moments'],ex:['Magnetic buttons','Playful loading states','Animated icons','Easter-egg interactions']},
+{id:'promptmotion',name:'Prompt Motion',url:'https://prompt-motion.com',tag:'PRODUCT VIDEOS + PROMPTS',img:'https://prompt-motion.com/opengraph-image.png?opengraph-image.0u2a7-97cmv1d.png',desc:'Product videos with the prompts behind them — see how AI product motion clips are made and reuse the prompt patterns for your own products.',best:['Product videos','AI video prompts','Ads & promos','E-commerce motion'],ex:['Rotating product shots','Exploded-view animations','Before / after reveals','Looping promo clips']}
 ];
 let cur=SITES[0];
-const tabs=document.getElementById('tabs'),grid=document.getElementById('grid'),bnav=document.getElementById('bnav');
+const tabs=document.getElementById('tabs'),bnav=document.getElementById('bnav');
 function renderTabs(){tabs.innerHTML=SITES.map(s=>`<button class="${s.id===cur.id?'on':''}" onclick="pick('${s.id}')">${s.name}</button>`).join('');
 bnav.innerHTML=SITES.map(s=>`<button class="${s.id===cur.id?'on':''}" onclick="pick('${s.id}');window.scrollTo({top:0,behavior:'smooth'})">${s.name}</button>`).join('');}
 function pick(id){cur=SITES.find(s=>s.id===id);renderTabs();
@@ -80,9 +65,5 @@ setTimeout(()=>{l.style.opacity=0},6000);}
 function reloadFrame(){const f=document.getElementById('frame');document.getElementById('loading').style.opacity=1;f.src=cur.url;setTimeout(()=>document.getElementById('loading').style.opacity=0,5000)}
 function fullFrame(){const w=document.querySelector('.framewrap');if(w.requestFullscreen)w.requestFullscreen()}
 function copyLink(){navigator.clipboard&&navigator.clipboard.writeText(cur.url)}
-function renderGrid(q=''){grid.innerHTML=SITES.filter(s=>(s.name+s.tag+s.desc+s.best.join(' ')+s.ex.join(' ')).toLowerCase().includes(q.toLowerCase()))
-.map(s=>`<button class="card" onclick="pick('${s.id}');document.getElementById('viewer').scrollIntoView({behavior:'smooth'})">
-<div class="preview ${s.cls}">${s.art}</div><div class="body"><div class="tag">${s.tag}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="open">View inside MotionHub →</div></div></button>`).join('')||'<p style="color:#aaa">No match. Try another search.</p>';}
-document.getElementById('q').addEventListener('input',e=>renderGrid(e.target.value));
-renderGrid();pick('60fps');
+pick('60fps');
 </script></body></html>
