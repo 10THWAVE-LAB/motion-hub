@@ -1,69 +1,195 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MotionHub — UI Motion Inspiration Inside</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#08080d;color:#fff}
-header{position:sticky;top:0;z-index:9;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:rgba(8,8,13,.92);backdrop-filter:blur(14px);display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:24px}.logo span{color:#8b5cf6}.badge{font-size:12px;color:#c4b5fd;border:1px solid #4c1d95;padding:6px 10px;border-radius:999px}
-main{max-width:1180px;margin:auto;padding:24px 18px 110px}.hero h1{font-size:clamp(34px,6vw,64px);line-height:.95;margin:8px 0}.hero p{color:#aaa;max-width:680px}
-.tabs{display:flex;gap:8px;overflow:auto;padding:16px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-.tabs button{white-space:nowrap;padding:12px 18px;border-radius:999px;border:1px solid #333;background:#12121a;color:#fff;cursor:pointer;font-weight:700}
-.tabs button.on{background:#8b5cf6;border-color:#8b5cf6}
-.viewer{background:#12121a;border:1px solid #262633;border-radius:22px;overflow:hidden;margin-bottom:20px}
-.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid #262633}
-.vbar b{margin-right:auto}.vbar button,.vbar a{padding:9px 13px;border-radius:10px;border:1px solid #333;background:#1b1b28;color:#fff;cursor:pointer;text-decoration:none;font-size:14px}
-.framewrap{position:relative;height:72vh;min-height:480px;background:#0b0b12}
-iframe{width:100%;height:100%;border:0;background:#fff}
-.loading{position:absolute;inset:0;display:grid;place-items:center;color:#aaa;background:#0b0b12;z-index:1;pointer-events:none;transition:opacity .3s}
-.note{padding:10px 14px;color:#999;font-size:13px;border-top:1px solid #262633}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MotionHub — UI Motion Inspiration Inside</title>
+<meta name="description" content="60fps, MotionSites, Design Spells, and Prompt Motion — UI motion inspiration inside one site.">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fbfbfa;color:#111;-webkit-font-smoothing:antialiased}
+button,a{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #111;outline-offset:2px}
+
+/* Header — Option P Minimal Product */
+header{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top)) 34px 14px;background:rgba(251,251,250,.92);backdrop-filter:blur(14px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.5px}
+.logo span{color:#a8a29e}
+.badge{color:#57534e;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+
+main{max-width:1180px;margin:0 auto;padding:18px 34px 48px}
+
+/* Centered quiet hero */
+.hero{text-align:center;padding:22px 0 4px}
+.hero h1{margin:0;font-size:clamp(36px,5.2vw,56px);line-height:1.04;letter-spacing:-2px;font-weight:650}
+.hero h1 i{font-style:normal;color:#a8a29e}
+.hero p{color:#78716c;margin:14px auto 0;font-size:16px;line-height:1.6;max-width:590px}
+
+/* Spec pills + orb, from Option P stage */
+.specs{display:flex;align-items:center;justify-content:center;gap:18px;margin:26px auto 2px;max-width:760px}
+.spec{flex:1;max-width:250px;padding:20px 14px;border-radius:18px;text-align:center;font-size:13px;font-weight:900;letter-spacing:2px}
+.spec.light{background:rgba(255,255,255,.88);border:1px solid #e7e5e4;color:#57534e}
+.spec.dark{background:#111;color:#fff}
+.orb{flex:0 0 auto;width:92px;height:92px;border-radius:50%;background:linear-gradient(145deg,#fff,#d6d3d1 58%,#a8a29e);box-shadow:0 24px 42px rgba(0,0,0,.16)}
+
+/* Tabs */
+.tabs{display:flex;justify-content:center;gap:8px;overflow-x:auto;padding:22px 2px 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;padding:11px 18px;border-radius:999px;border:1px solid #e7e5e4;background:transparent;color:#78716c;font-weight:700;transition:background .18s,color .18s,border-color .18s}
+.tabs button:hover{border-color:#d6d3d1;color:#111}
+.tabs button.on{background:#111;color:#fff;border-color:#111}
+
+/* Viewer */
+.viewer{background:#fff;border:1px solid #e7e5e4;border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.08);overflow:hidden;margin-bottom:18px}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 18px;border-bottom:1px solid #f5f5f4;color:#57534e}
+.vbar b{margin-right:auto;color:#111;font-size:15px}
+.vbar button,.vbar a{padding:9px 14px;border-radius:999px;border:0;background:#f5f5f4;color:#111;text-decoration:none;font-size:13px;font-weight:700}
+.vbar button:hover,.vbar a:hover{background:#e7e5e4}
+.framewrap{position:relative;height:72vh;min-height:480px;background:radial-gradient(520px 260px at 50% 42%,#fff,#f5f5f4 62%,#e7e5e4)}
+iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#78716c;background:#fbfbfa;z-index:1;pointer-events:none;transition:opacity .3s;font-size:14px;font-weight:600}
+.note{padding:12px 18px;color:#a8a29e;font-size:13px;line-height:1.55;border-top:1px solid #f5f5f4}
+
+/* Details */
 .detail{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:22px}
-.panel{background:#12121a;border:1px solid #262633;border-radius:20px;padding:18px}.panel h3{margin:0 0 8px}.panel p,.panel li{color:#bbb;line-height:1.55}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #3b2d5c;background:#1e1830;color:#ddd6fe;padding:8px 11px;border-radius:999px;font-size:13px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(10,10,16,.95);backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #262633}
-nav button{background:none;border:0;color:#aaa;font-size:12px;font-weight:700;cursor:pointer}nav button.on{color:#c4b5fd}
-@media(min-width:900px){nav{display:none}main{padding-bottom:40px}}
-@media(max-width:760px){.detail{grid-template-columns:1fr}.framewrap{height:64vh;min-height:430px}}
-</style></head><body>
-<header><div class="logo">Motion<span>Hub</span></div><div class="badge">All inside — no need to leave</div></header>
+.panel{background:#fff;border:1px solid #e7e5e4;border-radius:22px;padding:20px}
+.panel h3{margin:0 0 8px;font-size:17px}
+.panel p,.panel li{color:#78716c;line-height:1.6;font-size:15px}
+.panel ul{margin:6px 0 0;padding-left:18px}
+.panel img{width:100%;border-radius:14px;margin-bottom:14px;display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:#f5f5f4;color:#44403c;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
+
+footer{text-align:center;color:#a8a29e;font-size:13px;padding:8px 0 18px;letter-spacing:.4px}
+
+/* Phone bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);display:flex;justify-content:space-around;padding:12px 6px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e7e5e4}
+nav button{background:none;border:0;color:#a8a29e;font-size:12px;font-weight:800;padding:4px 6px}
+nav button.on{color:#111}
+
+@media(min-width:900px){nav{display:none}}
+@media(max-width:899px){main{padding-bottom:104px}}
+@media(max-width:760px){
+  header{padding-left:20px;padding-right:20px}
+  .logo{font-size:23px}
+  .badge{display:none}
+  main{padding-left:16px;padding-right:16px}
+  .hero{padding-top:14px}
+  .hero h1{letter-spacing:-1px}
+  .specs{gap:10px;margin-top:20px}
+  .spec{padding:16px 8px;font-size:11px;letter-spacing:1.4px;border-radius:16px}
+  .orb{width:58px;height:58px}
+  .tabs{justify-content:flex-start;padding-top:18px}
+  .tabs button{padding:10px 14px;font-size:13px}
+  .viewer{border-radius:22px}
+  .vbar{padding:12px 14px}
+  .vbar b{width:100%;margin-bottom:2px}
+  .framewrap{height:64vh;min-height:430px}
+  .detail{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Motion<span>Hub</span></div>
+  <div class="badge">All inside — no need to leave</div>
+</header>
 <main>
-<section class="hero"><h1>UI motion inspiration,<br>inside one site.</h1><p>Browse 60fps, MotionSites, Design Spells, and Prompt Motion right here. Pick a tab below and the site loads inside MotionHub, with details and examples under it.</p></section>
-<div class="tabs" id="tabs"></div>
-<section class="viewer" id="viewer">
- <div class="vbar"><b id="vtitle"></b>
-  <button onclick="reloadFrame()">Reload</button>
-  <button onclick="fullFrame()">Fullscreen</button>
-  <button onclick="copyLink()">Copy Link</button>
-  <a id="vopen" target="_blank" rel="noopener">Open Original</a>
- </div>
- <div class="framewrap"><div class="loading" id="loading">Loading inside MotionHub…</div><iframe id="frame" title="Embedded inspiration site" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen"></iframe></div>
- <div class="note">If a site blocks embedding and the frame stays blank, use Reload once — or tap Open Original. Details and examples below always stay inside MotionHub.</div>
-</section>
-<section class="detail">
- <div class="panel"><img id="dimg" alt="Site preview" style="width:100%;border-radius:14px;margin-bottom:14px;display:none" onerror="this.style.display='none'"><h3 id="dname"></h3><p id="ddesc"></p><h3>Best for</h3><div class="chips" id="dbest"></div></div>
- <div class="panel"><h3>Examples to look for</h3><ul id="dex"></ul></div>
-</section>
+  <section class="hero">
+    <h1>UI motion inspiration,<br><i>inside one site.</i></h1>
+    <p>Browse 60fps, MotionSites, Design Spells, and Prompt Motion right here — pick a tab and it loads inside MotionHub.</p>
+    <div class="specs" aria-hidden="true">
+      <div class="spec light">60 FPS • SMOOTH</div>
+      <div class="orb"></div>
+      <div class="spec dark">4 SITES • 1 HUB</div>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs" role="tablist" aria-label="Inspiration sites"></div>
+
+  <section class="viewer" id="viewer">
+    <div class="vbar">
+      <b id="vtitle"></b>
+      <button type="button" onclick="reloadFrame()">Reload</button>
+      <button type="button" onclick="fullFrame()">Fullscreen</button>
+      <button type="button" onclick="copyLink()" id="copyBtn">Copy Link</button>
+      <a id="vopen" target="_blank" rel="noopener">Open Original</a>
+    </div>
+    <div class="framewrap">
+      <div class="loading" id="loading">Loading inside MotionHub…</div>
+      <iframe id="frame" title="Embedded inspiration site" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allow="fullscreen"></iframe>
+    </div>
+    <div class="note">If a site blocks embedding and the frame stays blank, use Reload once — or tap Open Original. Details and examples below always stay inside MotionHub.</div>
+  </section>
+
+  <section class="detail">
+    <div class="panel">
+      <img id="dimg" alt="Site preview" onerror="this.style.display='none'">
+      <h3 id="dname"></h3>
+      <p id="ddesc"></p>
+      <h3>Best for</h3>
+      <div class="chips" id="dbest"></div>
+    </div>
+    <div class="panel">
+      <h3>Examples to look for</h3>
+      <ul id="dex"></ul>
+    </div>
+  </section>
+  <footer>MotionHub — 4 UI motion sites, inside one hub.</footer>
 </main>
-<nav id="bnav"></nav>
+<nav id="bnav" aria-label="Sites"></nav>
 <script>
 const SITES=[
-{id:'60fps',name:'60fps',url:'https://60fps.design',tag:'REAL APP MOTION',img:'https://framerusercontent.com/images/ICYS2f0rsJ9iOphXyUh94ULRS8Y.gif',desc:'A collection of the best real-world app motions — micro-interactions and transitions from real products, shown as short clips you can study frame by frame.',best:['Micro-interactions','App transitions','Button & toggle motion','Onboarding flows'],ex:['Tab bar switch animations','Pull-to-refresh moments','Like / heart burst effects','Page transition easing']},
-{id:'motionsites',name:'MotionSites',url:'https://motionsites.ai',tag:'ANIMATED WEBSITES',img:'https://motionsites.ai/images/social.jpg',desc:'Mind-blowing animated websites collected in one gallery — hero sections, scroll effects, and full-page motion to inspire your next landing page.',best:['Landing pages','Hero animations','Scroll effects','Portfolio sites'],ex:['Animated hero headlines','Parallax scroll sections','Cursor-follow effects','Marquee & ticker motion']},
-{id:'designspells',name:'Design Spells',url:'https://designspells.com',tag:'DESIGN DETAILS',desc:'Design details that matter — the small delightful touches, hover states, and tiny interactions that make interfaces feel magical.',best:['Hover states','Delight details','Empty states','Micro-copy moments'],ex:['Magnetic buttons','Playful loading states','Animated icons','Easter-egg interactions']},
-{id:'promptmotion',name:'Prompt Motion',url:'https://prompt-motion.com',tag:'PRODUCT VIDEOS + PROMPTS',img:'https://prompt-motion.com/opengraph-image.png?opengraph-image.0u2a7-97cmv1d.png',desc:'Product videos with the prompts behind them — see how AI product motion clips are made and reuse the prompt patterns for your own products.',best:['Product videos','AI video prompts','Ads & promos','E-commerce motion'],ex:['Rotating product shots','Exploded-view animations','Before / after reveals','Looping promo clips']}
+{id:'60fps',name:'60fps',short:'60fps',url:'https://60fps.design',img:'https://framerusercontent.com/images/ICYS2f0rsJ9iOphXyUh94ULRS8Y.gif',desc:'A collection of the best real-world app motions — micro-interactions and transitions from real products, shown as short clips you can study frame by frame.',best:['Micro-interactions','App transitions','Button & toggle motion','Onboarding flows'],ex:['Tab bar switch animations','Pull-to-refresh moments','Like / heart burst effects','Page transition easing']},
+{id:'motionsites',name:'MotionSites',short:'MotionSites',url:'https://motionsites.ai',img:'https://motionsites.ai/images/social.jpg',desc:'Mind-blowing animated websites collected in one gallery — hero sections, scroll effects, and full-page motion to inspire your next landing page.',best:['Landing pages','Hero animations','Scroll effects','Portfolio sites'],ex:['Animated hero headlines','Parallax scroll sections','Cursor-follow effects','Marquee & ticker motion']},
+{id:'designspells',name:'Design Spells',short:'Spells',url:'https://designspells.com',desc:'Design details that matter — the small delightful touches, hover states, and tiny interactions that make interfaces feel magical.',best:['Hover states','Delight details','Empty states','Micro-copy moments'],ex:['Magnetic buttons','Playful loading states','Animated icons','Easter-egg interactions']},
+{id:'promptmotion',name:'Prompt Motion',short:'Prompt',url:'https://prompt-motion.com',img:'https://prompt-motion.com/opengraph-image.png?opengraph-image.0u2a7-97cmv1d.png',desc:'Product videos with the prompts behind them — see how AI product motion clips are made and reuse the prompt patterns for your own products.',best:['Product videos','AI video prompts','Ads & promos','E-commerce motion'],ex:['Rotating product shots','Exploded-view animations','Before / after reveals','Looping promo clips']}
 ];
 let cur=SITES[0];
 const tabs=document.getElementById('tabs'),bnav=document.getElementById('bnav');
-function renderTabs(){tabs.innerHTML=SITES.map(s=>`<button class="${s.id===cur.id?'on':''}" onclick="pick('${s.id}')">${s.name}</button>`).join('');
-bnav.innerHTML=SITES.map(s=>`<button class="${s.id===cur.id?'on':''}" onclick="pick('${s.id}');window.scrollTo({top:0,behavior:'smooth'})">${s.name}</button>`).join('');}
-function pick(id){cur=SITES.find(s=>s.id===id);renderTabs();
-document.getElementById('vtitle').textContent=cur.name+' — inside MotionHub';
-document.getElementById('vopen').href=cur.url;
-document.getElementById('dname').textContent=cur.name;const di=document.getElementById('dimg');if(cur.img){di.src=cur.img;di.style.display='block'}else{di.style.display='none'}
-document.getElementById('ddesc').textContent=cur.desc;
-document.getElementById('dbest').innerHTML=cur.best.map(b=>`<span class="chip">${b}</span>`).join('');
-document.getElementById('dex').innerHTML=cur.ex.map(e=>`<li>${e}</li>`).join('');
-const f=document.getElementById('frame'),l=document.getElementById('loading');
-l.style.opacity=1;f.src=cur.url;f.onload=()=>{l.style.opacity=0};
-setTimeout(()=>{l.style.opacity=0},6000);}
-function reloadFrame(){const f=document.getElementById('frame');document.getElementById('loading').style.opacity=1;f.src=cur.url;setTimeout(()=>document.getElementById('loading').style.opacity=0,5000)}
-function fullFrame(){const w=document.querySelector('.framewrap');if(w.requestFullscreen)w.requestFullscreen()}
-function copyLink(){navigator.clipboard&&navigator.clipboard.writeText(cur.url)}
+function renderTabs(){
+  tabs.innerHTML=SITES.map(s=>`<button type="button" role="tab" aria-selected="${s.id===cur.id}" class="${s.id===cur.id?'on':''}" onclick="pick('${s.id}')">${s.name}</button>`).join('');
+  bnav.innerHTML=SITES.map(s=>`<button type="button" class="${s.id===cur.id?'on':''}" onclick="pick('${s.id}');document.getElementById('viewer').scrollIntoView({behavior:'smooth'})">${s.short}</button>`).join('');
+}
+function pick(id){
+  cur=SITES.find(s=>s.id===id)||SITES[0];
+  renderTabs();
+  document.getElementById('vtitle').textContent=cur.name+' — inside MotionHub';
+  document.getElementById('vopen').href=cur.url;
+  document.getElementById('dname').textContent=cur.name;
+  const di=document.getElementById('dimg');
+  if(cur.img){di.src=cur.img;di.style.display='block'}else{di.removeAttribute('src');di.style.display='none'}
+  document.getElementById('ddesc').textContent=cur.desc;
+  document.getElementById('dbest').innerHTML=cur.best.map(b=>`<span class="chip">${b}</span>`).join('');
+  document.getElementById('dex').innerHTML=cur.ex.map(e=>`<li>${e}</li>`).join('');
+  const f=document.getElementById('frame'),l=document.getElementById('loading');
+  l.style.opacity=1;
+  f.onload=()=>{l.style.opacity=0};
+  f.src=cur.url;
+  setTimeout(()=>{l.style.opacity=0},6000);
+}
+function reloadFrame(){
+  const f=document.getElementById('frame'),l=document.getElementById('loading');
+  l.style.opacity=1;f.src=cur.url;
+  setTimeout(()=>{l.style.opacity=0},5000);
+}
+function fullFrame(){
+  const w=document.querySelector('.framewrap');
+  if(w.requestFullscreen)w.requestFullscreen();
+}
+function copyLink(){
+  const b=document.getElementById('copyBtn');
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(cur.url).then(()=>{
+      b.textContent='Copied';
+      setTimeout(()=>{b.textContent='Copy Link'},1600);
+    }).catch(()=>{});
+  }
+}
 pick('60fps');
-</script></body></html>
+</script>
+</body>
+</html>
